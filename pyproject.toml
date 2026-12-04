@@ -1,0 +1,11 @@
+[project]
+name = "mis-utils"
+version = "0.1.0"
+dependencies = ["pandas", "ipython"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["utils_display"]

@@ -1,4 +1,5 @@
 import pandas as pd
+import uuid
 from IPython.display import display, HTML
 
 pd.set_option('display.max_columns', None)
@@ -6,12 +7,25 @@ pd.set_option('display.expand_frame_repr', False)
 
 
 def display_df(df: pd.DataFrame | pd.Series, height: int = 400, limit: bool = False) -> None:
-    """Display a DataFrame (or Series) inside a scrollable box.
+    """Display a DataFrame (or Series) inside a scrollable box with a frozen header.
     Shows all rows by default; with limit=True shows pandas' usual truncated view."""
     if isinstance(df, pd.Series):
         df = df.to_frame(name=df.name if df.name is not None else "value")
     max_rows = pd.get_option('display.max_rows') if limit else None
-    display(HTML(f"<div style='height: {height}px; overflow-y: auto;'>{df.to_html(max_rows=max_rows)}</div>"))
+
+    box_id = f"df-{uuid.uuid4().hex[:8]}"
+    style = f"""
+    <style>
+      #{box_id} thead {{
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background-color: var(--colab-primary-surface-color, #fff);
+      }}
+    </style>
+    """
+    table = df.to_html(max_rows=max_rows)
+    display(HTML(f"{style}<div id='{box_id}' style='height: {height}px; overflow: auto;'>{table}</div>"))
 
 
 def info_df(df: pd.DataFrame) -> pd.DataFrame:

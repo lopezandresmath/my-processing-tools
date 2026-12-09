@@ -25,7 +25,7 @@ def display_df(df: pd.DataFrame | pd.Series, height: int = 400, limit: bool = Fa
     </style>
     """
     table = df.to_html(max_rows=max_rows)
-    display(HTML(f"{style}<div id='{box_id}' style='height: {height}px; overflow: auto;'>{table}</div>"))
+    display(HTML(f"{style}<div id='{box_id}' style='max-height: {height}px; overflow: auto;'>{table}</div>"))
 
 
 def info_df(df: pd.DataFrame) -> pd.DataFrame:
